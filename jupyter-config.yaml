@@ -1,0 +1,58 @@
+proxy:
+  secretToken: "CHANGE_THIS_TO_RANDOM_SECRET"
+
+hub:
+  config:
+    Authenticator:
+      admin_users:
+        - admin
+    DummyAuthenticator:
+      enabled: true
+
+singleuser:
+  defaultUrl: "/lab"
+  profileList:
+    - display_name: "Small (0.5 CPU, 512M RAM)"
+      description: "Lightweight notebook"
+      default: true
+      kubespawner_override:
+        cpu_limit: 0.5
+        cpu_guarantee: 0.25
+        mem_limit: 512M
+        mem_guarantee: 256M
+        image: jupyter/base-notebook
+        storage_pvc_ensure: true
+        storage_class: local-path
+        storage_capacity: 1Gi
+        storage_extra_labels:
+          hub.jupyter.org/username: "{username}"
+    - display_name: "Medium (1 CPU, 1G RAM)"
+      description: "Standard notebook"
+      kubespawner_override:
+        cpu_limit: 1
+        cpu_guarantee: 0.5
+        mem_limit: 1G
+        mem_guarantee: 512M
+        image: jupyter/scipy-notebook
+        storage_pvc_ensure: true
+        storage_class: local-path
+        storage_capacity: 2Gi
+        storage_extra_labels:
+          hub.jupyter.org/username: "{username}"
+    - display_name: "Large (2 CPU, 2G RAM)"
+      description: "Data science / ML"
+      kubespawner_override:
+        cpu_limit: 2
+        cpu_guarantee: 1
+        mem_limit: 2G
+        mem_guarantee: 1G
+        image: jupyter/datascience-notebook
+        storage_pvc_ensure: true
+        storage_class: local-path
+        storage_capacity: 4Gi
+        storage_extra_labels:
+          hub.jupyter.org/username: "{username}"
+
+prePuller:
+  continuous:
+    enabled: false
