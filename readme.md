@@ -1,14 +1,15 @@
 # k3S_cluster_jupyterLab — README
 
-Project Demo: 
-# Kubernerters Dashboard
+## Project Demo: 
+
+### Kubernerters Dashboard
 https://player.cloudinary.com/embed/?cloud_name=paypos&public_id=Demo-dashboard-kubernertes-ezgif.com-video-speed_hr9mgs&profile=cld-default
 
-# Jupyter Lab sessions concept 
+### Jupyter Lab  
 https://player.cloudinary.com/embed/?cloud_name=paypos&public_id=demo2-jupyter-ezgif.com-video-cutter_da794m&profile=cld-default
 
 
-Résumé
+### Résumé
 - Dépôt contenant : scripts d'installation k3s, installation Helm + JupyterHub/JupyterLab (chart), et fichier de config Jupyter.
 - Cible : Ubuntu Server 24.04 (serveur unique ou noeud maître k3s).
 
